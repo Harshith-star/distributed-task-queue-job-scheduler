@@ -1,7 +1,7 @@
 # ⚡ TaskQ — Distributed Task Queue & Job Scheduler
 
 > A production-grade, SaaS-ready distributed task scheduler built with **FastAPI · PostgreSQL · Redis · Celery · React**.  
-> Deploy with a single command. Demonstrate live in every interview.
+> Deploy with a single command.
 
 ---
 
@@ -382,20 +382,13 @@ Tests use **SQLite** (async) and **fakeredis** — no real Postgres or Redis nee
 
 ---
 
-## 📦 Deployment on Render
 
-1. Fork this repo
-2. Create a **Postgres** and **Redis** instance on Render
-3. Create a **Web Service** for `backend/` — set `Start Command` to `./entrypoint.sh`
-4. Create a **Web Service** for `frontend/` — static build with `npm run build`
-5. Set environment variables from `.env.example` in the Render dashboard
-6. Render auto-deploys on every push — zero code changes needed
 
 ---
 
-## 💡 Interview Talking Points
 
-| Question | Answer |
+
+
 |----------|--------|
 | Why Celery over raw threads? | Celery provides distributed task execution, automatic retry, dead-letter queue concepts, and a scheduling backend (Beat). Workers scale horizontally by adding more `worker` containers |
 | How does retry work? | Tasks use `exponential backoff` — retry 1 waits 60s, retry 2 waits 120s, retry 3 waits 240s. Max retries configurable per task |
